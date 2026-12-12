@@ -8,9 +8,25 @@ var notes = [
 	[3,7]
 ]
 
+var score:= 0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
+
+# judgement if the user pressed it and it gets removed
+func _process(delta: float) -> void:
+	queue_redraw()
+	
+	# judgement if the user pressed it and it gets removed
+	for i in range(4):
+		var lane = notes[i]
+		while not lane.is_empty():
+			var note = lane[0]
+			if note < $Conductor.beat -0.5:
+				lane.pop_front()
+			else:
+				break
 
 func _draw() -> void:
 	# drawing board
@@ -29,6 +45,9 @@ func _draw() -> void:
 	var judge_end = Vector2(100*4 + 200,620)
 	draw_line(judge_start, judge_end, Color.WHITE)
 	
+	#draw score
+	draw_string(ThemeDB.fallback_font,Vector2(60,60), "Score"+ str(score))
+		
 	# movement downwards
 	for i in 4:
 		for note in notes[i]:
@@ -39,5 +58,25 @@ func _draw() -> void:
 			
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	queue_redraw()
+
+func _handle_lane_press(lane:int) -> void:
+	var lane_notes = notes[lane]
+	if lane_notes.is_empty():
+		return
+		
+	var note = lane_notes[0]
+	
+	if abs($Conductor.beat - note) < 0.5:
+		score += 1
+		lane_notes.pop_front()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("1"):
+		_handle_lane_press(0)
+	elif event.is_action_pressed("2"):
+		_handle_lane_press(1)
+	elif event.is_action_pressed("3"):
+		_handle_lane_press(2)
+	elif event.is_action_pressed("4"):
+		_handle_lane_press(3)
+		
