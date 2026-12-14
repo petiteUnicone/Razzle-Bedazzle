@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bwsx21g2ljjbg"]
+
+[ext_resource type="Texture2D" uid="uid://dl6mi0adgtoqt" path="res://assests/images/hearts.png" id="1_cixvg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7p8dj"]
+atlas = ExtResource("1_cixvg")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pembh"]
+atlas = ExtResource("1_cixvg")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjxl8"]
+atlas = ExtResource("1_cixvg")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7j81i"]
+atlas = ExtResource("1_cixvg")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1n1l3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7p8dj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pembh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjxl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7j81i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1128941747]
+sprite_frames = SubResource("SpriteFrames_1n1l3")
+frame = 2
+frame_progress = 0.114162385

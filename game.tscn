@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bi7l46latw2hg" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://b8tsqabows1ll" path="res://conductor.gd" id="1_ig7tw"]
-[ext_resource type="AudioStream" uid="uid://csnnqxtumrgkv" path="res://Ash Astral - relentless future (feat. EZGi).mp3" id="2_h2yge"]
+[ext_resource type="AudioStream" uid="uid://csnnqxtumrgkv" path="res://assests/sounds/Ash Astral - relentless future (feat. EZGi).mp3" id="2_h2yge"]
 
-[node name="Node2D" type="Node2D" unique_id=1212542824]
+[node name="Game" type="Node2D" unique_id=1212542824]
 script = ExtResource("1_0xm2m")
 
 [node name="Conductor" type="AudioStreamPlayer2D" parent="." unique_id=1517751661]

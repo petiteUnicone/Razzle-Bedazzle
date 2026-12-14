@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bhggbjl50e2s7"]
+
+[node name="Control" type="Control" unique_id=226282553]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=776850915]
+layout_mode = 0
+offset_right = 1279.0
+offset_bottom = 717.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1700110598]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=397774808]
+layout_mode = 2
+
+[node name="Easy" type="Button" parent="CenterContainer/VBoxContainer" unique_id=468205422]
+layout_mode = 2
+text = "Easy"
+
+[node name="Medium" type="Button" parent="CenterContainer/VBoxContainer" unique_id=460299240]
+layout_mode = 2
+text = "Medium"
+
+[node name="Hard" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1049431294]
+layout_mode = 2
+text = "Hard"

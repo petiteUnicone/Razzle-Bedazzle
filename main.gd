@@ -1,12 +1,7 @@
 extends Node2D
 
 # (position -> for example 1st coloumn)[beat time 1,beat time 2, beat time 3]
-var notes = [
-	[2,3],
-	[5,10],
-	[6,8],
-	[3,7]
-]
+#var notes = $Conductor.notes
 
 var score:= 0
 
@@ -20,7 +15,7 @@ func _process(delta: float) -> void:
 	
 	# judgement if the user pressed it and it gets removed
 	for i in range(4):
-		var lane = notes[i]
+		var lane = $Conductor.notes[i]
 		while not lane.is_empty():
 			var note = lane[0]
 			if note < $Conductor.beat -0.5:
@@ -46,11 +41,11 @@ func _draw() -> void:
 	draw_line(judge_start, judge_end, Color.WHITE)
 	
 	#draw score
-	draw_string(ThemeDB.fallback_font,Vector2(60,60), "Score"+ str(score))
+	draw_string(ThemeDB.fallback_font,Vector2(60,60), "Score: "+ str(score))
 		
 	# movement downwards
 	for i in 4:
-		for note in notes[i]:
+		for note in $Conductor.notes[i]:
 			var y = 620 + 100 * ($Conductor.beat - note)
 			var start = Vector2(100 * i + 200, y)
 			var end = Vector2(100 * (i+1) + 200, y)
@@ -60,7 +55,7 @@ func _draw() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _handle_lane_press(lane:int) -> void:
-	var lane_notes = notes[lane]
+	var lane_notes = $Conductor.notes[lane]
 	if lane_notes.is_empty():
 		return
 		

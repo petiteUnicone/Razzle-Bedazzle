@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cnm6aiegdmum5"]
+
+[node name="MainMenu" type="Control" unique_id=223697380]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1748626071]
+layout_mode = 0
+offset_right = 1281.0
+offset_bottom = 716.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=511228725]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -54.0
+offset_right = 255.0
+offset_bottom = 61.0
+grow_vertical = 2
+theme_override_constants/separation = 11
+
+[node name="Instruction" type="Button" parent="VBoxContainer" unique_id=541375130]
+layout_mode = 2
+text = "How to Play"
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=1403205034]
+layout_mode = 2
+text = "Play"
+
+[node name="Leaderboard" type="Button" parent="VBoxContainer" unique_id=100653943]
+layout_mode = 2
+text = "Leaderboard"
